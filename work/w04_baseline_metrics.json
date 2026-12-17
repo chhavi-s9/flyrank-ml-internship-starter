@@ -1,0 +1,110 @@
+{
+  "assignment": "ML-07",
+  "lane": "4 / CTR opportunity",
+  "revision": "50cbf7c3909d07be4d1b5906b4d09e882e5acbf2",
+  "partition": "fact_content_daily_performance/month=2026-03/data_0.parquet",
+  "decision": "2026-03-16",
+  "inputs": [
+    "2026-03-01",
+    "2026-03-10"
+  ],
+  "outcome": [
+    "2026-03-17",
+    "2026-03-31"
+  ],
+  "min_impressions": 100,
+  "benchmark_per_1000": {
+    "(0,3]": 30,
+    "(3,10]": 10,
+    "(10,inf)": 3
+  },
+  "rule": "max(0, impressions * benchmark - clicks)",
+  "split": "Week 3 matched pairs, GroupShuffleSplit by client, test_size=0.25, seed=42",
+  "early_pages": 66373,
+  "measurable": 62764,
+  "queued": 58558,
+  "audit_pages": 31737,
+  "held_out_pages": 31027,
+  "signal_checks": {
+    "ctr_vs_position": {
+      "verdict": "MIXED",
+      "buckets": {
+        "<25%": {
+          "n": 19377,
+          "later_below": 18267,
+          "later_below_pct": 94.27
+        },
+        "25% to <50%": {
+          "n": 4996,
+          "later_below": 4752,
+          "later_below_pct": 95.12
+        },
+        "50% to <100%": {
+          "n": 3772,
+          "later_below": 3304,
+          "later_below_pct": 87.59
+        },
+        "\u2265100%": {
+          "n": 3592,
+          "later_below": 2409,
+          "later_below_pct": 67.07
+        }
+      }
+    },
+    "volume": {
+      "verdict": "CONFIRMED",
+      "buckets": {
+        "100\u2013249": {
+          "n": 7883,
+          "later_below": 7013,
+          "later_below_pct": 88.96
+        },
+        "250\u2013499": {
+          "n": 6052,
+          "later_below": 5590,
+          "later_below_pct": 92.37
+        },
+        "500\u2013999": {
+          "n": 6198,
+          "later_below": 5897,
+          "later_below_pct": 95.14
+        },
+        "1,000\u20134,999": {
+          "n": 6853,
+          "later_below": 6685,
+          "later_below_pct": 97.55
+        },
+        "5,000+": {
+          "n": 1159,
+          "later_below": 1138,
+          "later_below_pct": 98.19
+        }
+      }
+    }
+  },
+  "held_out": {
+    "base_rate": 0.8860669739259355,
+    "roc_auc": 0.8052542892251439,
+    "largest_client_count_at_50": 48,
+    "at_k": {
+      "10": {
+        "hits": 9,
+        "precision": 0.9,
+        "base_rate": 0.8860669739259355,
+        "gain_pp": 1.3933026074064547
+      },
+      "20": {
+        "hits": 19,
+        "precision": 0.95,
+        "base_rate": 0.8860669739259355,
+        "gain_pp": 6.393302607406448
+      },
+      "50": {
+        "hits": 49,
+        "precision": 0.98,
+        "base_rate": 0.8860669739259355,
+        "gain_pp": 9.39330260740645
+      }
+    }
+  }
+}
